@@ -60,7 +60,7 @@ public class PluginManager {
 			return;
 		}
 
-		classLoader = new URLClassLoader(new URL[] { file.toURL() }, classLoader);
+		classLoader = new URLClassLoader(new URL[] { file.toURI().toURL() }, classLoader);
 		JarFile jar = new JarFile(file);
 		ZipEntry entry = jar.getEntry(MODULE_META_INF_FILE);
 		System.out.println("Load " + file);

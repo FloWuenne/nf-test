@@ -12,11 +12,12 @@ jobs:
         nxf_syntax_version: ['v1', 'v2']
     steps:
       - name: Checkout
-        uses: actions/checkout@v2
+        uses: actions/checkout@v4
 
       - name: Install JDK ${{ matrix.java }}
-        uses: actions/setup-java@v1
+        uses: actions/setup-java@v4
         with:
+          distribution: 'temurin'
           java-version: ${{ matrix.java }}
 
       - name: Setup Nextflow ${{ matrix.nextflow }}
